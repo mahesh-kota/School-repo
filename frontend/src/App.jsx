@@ -3493,7 +3493,7 @@ export default function App() {
                     className="border border-slate-300 rounded-lg px-3 py-2"
                   >
                     <option value="ALL">All Roles</option>
-                    <option value="STUDENT">Students Only</option>
+                    <option value="STUDENT">Students</option>
                     <option value="PARENT">Parents Only</option>
                     <option value="TEACHER">Faculty Only</option>
                   </select>
