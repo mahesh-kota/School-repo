@@ -182,6 +182,7 @@ export default function App() {
 
   // Universal CSV Bulk Import State
   const [csvImportType, setCsvImportType] = useState("STUDENTS");
+  const [marksClassFilter, setMarksClassFilter] = useState("ALL");
   const [importingCsv, setImportingCsv] = useState(false);
   const [csvImportResult, setCsvImportResult] = useState(null);
 
