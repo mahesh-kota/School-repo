@@ -900,7 +900,8 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-amber-300 selection:text-blue-950">
       {/* Top Info Strip */}
       <div className="bg-blue-950 text-blue-100 text-xs py-2 px-4">
-        <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+        <div className="sticky top-0 z-50">
+<div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
           <span>Telangana Recognized K–12 & +2 Campus • Julurupadu, Bhadradri Kothagudem</span>
           <div className="flex items-center gap-4">
             <a
@@ -988,6 +989,7 @@ export default function App() {
 </nav>
         </div>
       </header>
+</div>
 
       {/* SIMPLE, CLEAN PUBLIC SCHOOL WEBSITE */}
       {view === "HOME" && (
