@@ -2240,7 +2240,7 @@ export default function App() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setCsvImportType("STUDENTS")}
+                      onClick={() => { setCsvImportType("STUDENTS"); document.getElementById("bulk-importer")?.scrollIntoView({ behavior: "smooth" }); showToast("Ready to import or add students!"); }}
                       className="self-end bg-white hover:bg-slate-100 text-blue-950 font-bold text-xs px-4 py-3 rounded-xl border-2 border-amber-400 transition-colors"
                     >
                       + Add student
@@ -2898,7 +2898,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-blue-800">
-                      UNIVERSAL EXCEL / CSV BULK IMPORTER
+                      </span><span id="bulk-importer"></span><span>UNIVERSAL EXCEL / CSV BULK IMPORTER
                     </span>
                     <h3 className="font-extrabold text-slate-900 text-lg">
                       Import Students, Faculty, Parents, or Exam Marks in Seconds
