@@ -1317,6 +1317,28 @@ export default function App() {
           </section>
 
           {/* Simple Admission Form & Campus Location */}
+          {/* CHAIRMAN MESSAGE / PROFILE */}
+          <section className="max-w-6xl mx-auto px-4 py-12">
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-10 flex flex-col md:flex-row items-center gap-8">
+              <img
+                src="/chairman.jpg"
+                alt="Areboina Krishna Prasad - Chairman"
+                className="w-40 h-40 md:w-48 md:h-48 rounded-2xl object-cover object-top border-4 border-amber-400 shadow-md shrink-0"
+              />
+              <div className="text-center md:text-left space-y-2">
+                <span className="inline-block text-xs font-bold uppercase tracking-wider text-blue-900 bg-blue-100 px-3 py-1 rounded-full">
+                  Chairman
+                </span>
+                <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
+                  Areboina Krishna Prasad
+                </h2>
+                <p className="text-sm text-slate-600 font-medium">
+                  Sai Excellent School, Julurupadu
+                </p>
+              </div>
+            </div>
+          </section>
+
           <section id="admissions" className="bg-slate-100 py-16 px-4 border-t border-slate-200 scroll-mt-28">
             <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
