@@ -3495,6 +3495,7 @@ export default function App() {
                     <option value="ALL">All Roles</option>
                     <option value="STUDENT">Students Only</option>
                     <option value="STUDENT">Student</option>
+                    <option value="CLASS">Class</option>
                     <option value="PARENT">Parents Only</option>
                     <option value="TEACHER">Faculty Only</option>
                   </select>
