@@ -338,3 +338,43 @@ img, video, canvas, svg {
     transform: scale(0.82) !important;
   }
 }
+/* HEADER_SINGLE_ROW_FINAL_LOCK */
+@media (min-width: 900px) {
+  header,
+  header > div,
+  .navbar,
+  .site-header,
+  .top-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+
+  header nav,
+  .navbar nav,
+  .site-header nav,
+  .nav-links,
+  header ul {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  header nav a,
+  .navbar nav a,
+  .site-header nav a,
+  .nav-links a,
+  header a[href*="login"],
+  header button {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 0.9rem !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+}
