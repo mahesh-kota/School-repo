@@ -2790,7 +2790,7 @@ export default function App() {
                           </td>
                         </tr>
                       ) : (
-                        classFilteredStudents.map((st) => {
+                        classFilteredStudents.filter((st) => marksClassFilter === "ALL" || String(st.stream_id) === String(marksClassFilter)).map((st) => {
                           const row = bulkRows[st.student_id] || {
                             theory_marks: 0,
                             practical_marks: 0,
