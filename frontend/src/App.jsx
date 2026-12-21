@@ -2677,9 +2677,9 @@ export default function App() {
                   </h3>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
                   <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between h-full"><label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                         SELECT CLASS
                       </label>
                       <select
@@ -2700,7 +2700,7 @@ export default function App() {
                             </option>
                           );
                         })}
-                      </select>
+                      </select></div>
                     </div>
                     <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
                     <label className="block text-[10px] font-bold text-slate-500 uppercase">
