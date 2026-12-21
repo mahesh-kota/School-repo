@@ -1,0 +1,16 @@
+﻿@import "tailwindcss";
+
+@layer base {
+  html, body {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  svg {
+    max-width: 24px;
+    max-height: 24px;
+  }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+
