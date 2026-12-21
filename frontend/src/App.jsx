@@ -513,10 +513,10 @@ export default function App() {
       filename: "srisai_students_template.csv",
       sample: [
         "student_name,parent_phone,grade,stream_name,section,term1_fee,address",
-        "Rohan Sharma,9849011122,11,MPC,A,32000",
-        "Ananya Reddy,9849022233,11,BiPC,A,32000",
-        "Sai Charan,9849033344,10,SSC,A,22000",
-        "Diya Nair,9849044455,Nursery,Pre-Primary,A,18000",
+        '"Rohan Sharma",9849011122,11,MPC,A,32000,"Julurupadu, Bhadradri Kothagudem"',
+        '"Ananya Reddy",9849022233,11,BiPC,A,32000,"Khammam Road, Julurupadu"',
+        '"Sai Charan",9849033344,10,SSC,A,22000,"Main Bazaar, Julurupadu"',
+        '"Diya Nair",9849044455,Nursery,Pre-Primary,A,18000,"Near Bus Stand, Julurupadu"',
       ].join("\n"),
     },
     STAFF: {
