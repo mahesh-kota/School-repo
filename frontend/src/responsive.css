@@ -293,3 +293,48 @@ img, video, canvas, svg {
     transform-origin: bottom right; z-index: 40;
   }
 }
+/* MOBILE_NAV_AND_STATS_FINAL_FIX */
+@media (max-width: 768px) {
+  header,
+  .navbar,
+  .site-header,
+  .top-nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  header nav,
+  .nav-links,
+  header ul {
+    order: 99 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    margin-top: 8px !important;
+  }
+
+  /* Force the dark hero stats container into 3 columns */
+  .hero-card,
+  [class*="hero"] [class*="stats"],
+  [class*="hero"] [class*="highlights"],
+  [class*="hero"] > div:last-child {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    align-items: start !important;
+  }
+
+  /* Keep the floating WhatsApp CTA from covering card text */
+  [class*="whatsapp"],
+  a[href*="wa.me"],
+  a[href*="whatsapp"] {
+    bottom: 12px !important;
+    right: 10px !important;
+    transform: scale(0.82) !important;
+  }
+}
