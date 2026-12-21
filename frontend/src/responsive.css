@@ -118,3 +118,44 @@ img, video, canvas, svg {
     grid-template-columns: 1fr;
   }
 }
+
+/* HEADER_NAV_SINGLE_ROW */
+@media (min-width: 900px) {
+  header,
+  .navbar,
+  .site-header,
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  header nav,
+  .navbar nav,
+  .site-header nav,
+  .nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  header nav a,
+  .navbar nav a,
+  .site-header nav a,
+  .nav-links a {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+  }
+
+  header .erp-login,
+  header [href*="login"],
+  .nav-actions,
+  .btn-erp-login {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
