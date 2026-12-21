@@ -2696,7 +2696,7 @@ export default function App() {
                           ).length;
                           return (
                             <option key={cls.id} value={cls.id}>
-                              Grade {cls.grade} ? {cls.stream_name} (Sec {cls.section}) [{count} Stu]
+                              Grade {cls.grade} — {cls.stream_name} (Sec {cls.section}) [{count} Stu]
                             </option>
                           );
                         })}
