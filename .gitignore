@@ -15,3 +15,5 @@ dist/
 *.bak
 .env
 .env.local
+backend/openapi.json
+backend/schema.sql
