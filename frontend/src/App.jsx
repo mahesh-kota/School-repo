@@ -2230,13 +2230,22 @@ export default function App() {
                 </div>
 
                 {isFrontOfficeOrLeader && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAddClass(!showAddClass)}
-                    className="self-end bg-amber-400 hover:bg-amber-500 text-blue-950 font-bold text-xs px-4 py-3 rounded-xl transition-colors"
-                  >
-                    {showAddClass ? "Close" : "+ New Class"}
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddClass(!showAddClass)}
+                      className="self-end bg-amber-400 hover:bg-amber-500 text-blue-950 font-bold text-xs px-4 py-3 rounded-xl transition-colors"
+                    >
+                      {showAddClass ? "Close" : "+ New Class"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCsvImportType("STUDENTS")}
+                      className="self-end bg-white hover:bg-slate-100 text-blue-950 font-bold text-xs px-4 py-3 rounded-xl border-2 border-amber-400 transition-colors"
+                    >
+                      + Add student
+                    </button>
+                  </>
                 )}
               </div>
 
