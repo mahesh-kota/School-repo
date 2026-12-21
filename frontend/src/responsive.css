@@ -159,3 +159,46 @@ img, video, canvas, svg {
     flex-shrink: 0;
   }
 }
+/* ALIGN_HEADER_AND_HERO_STATS_OVERRIDE */
+@media (min-width: 900px) {
+  header nav,
+  header .nav,
+  header .nav-links,
+  header ul {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 14px !important;
+  }
+
+  header nav a,
+  header .nav a,
+  header .nav-links a,
+  header a[href*="login"],
+  header button {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+.hero .hero-highlights,
+.hero .hero-stats,
+.hero .stats-grid,
+[class*="hero"] [class*="stats"],
+[class*="hero"] [class*="highlights"] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  gap: 16px !important;
+}
+
+@media (max-width: 640px) {
+  .hero .hero-highlights,
+  .hero .hero-stats,
+  .hero .stats-grid,
+  [class*="hero"] [class*="stats"],
+  [class*="hero"] [class*="highlights"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
