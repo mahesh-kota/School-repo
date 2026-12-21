@@ -2678,7 +2678,31 @@ export default function App() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                  <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                        SELECT CLASS
+                      </label>
+                      <select
+                        value={marksClassFilter}
+                        onChange={(e) => setMarksClassFilter(e.target.value)}
+                        className="w-full border border-slate-300 bg-white rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900"
+                      >
+                        <option value="ALL">
+                          All Classes ({dashboardData?.students?.length || 0} Students)
+                        </option>
+                        {dashboardData?.classes?.map((cls) => {
+                          const count = (dashboardData?.students || []).filter(
+                            (st) => String(st.stream_id) === String(cls.id)
+                          ).length;
+                          return (
+                            <option key={cls.id} value={cls.id}>
+                              Grade {cls.grade} ? {cls.stream_name} (Sec {cls.section}) [{count} Stu]
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </div>
+                    <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
                     <label className="block text-[10px] font-bold text-slate-500 uppercase">
                       Select or Add Exam
                     </label>
