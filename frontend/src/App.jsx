@@ -507,6 +507,61 @@ export default function App() {
     refreshDashboard();
   };
 
+  const [showAddStudent, setShowAddStudent] = useState(false);
+  const [newStudentForm, setNewStudentForm] = useState({
+    student_name: "",
+    parent_phone: "",
+    grade: "",
+    stream_name: "",
+    section: "A",
+    term1_fee: "",
+    address: "",
+  });
+
+  const handleAddNewStudent = async (e) => {
+    e.preventDefault();
+    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = [
+      "student_name,parent_phone,grade,stream_name,section,term1_fee,address",
+      [
+        esc(newStudentForm.student_name),
+        esc(newStudentForm.parent_phone),
+        esc(newStudentForm.grade),
+        esc(newStudentForm.stream_name),
+        esc(newStudentForm.section),
+        esc(newStudentForm.term1_fee),
+        esc(newStudentForm.address),
+      ].join(","),
+    ].join("\n");
+    const fd = new FormData();
+    fd.append("file", new Blob([csv], { type: "text/csv" }), "single_student.csv");
+    try {
+      const res = await fetch(`${API_BASE}/api/erp/students/import-csv`, {
+        method: "POST",
+        body: fd,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        showToast(`Added student ${newStudentForm.student_name}!`);
+        setNewStudentForm({
+          student_name: "",
+          parent_phone: "",
+          grade: "",
+          stream_name: "",
+          section: "A",
+          term1_fee: "",
+          address: "",
+        });
+        setShowAddStudent(false);
+        refreshDashboard();
+      } else {
+        alert(data.detail || "Failed to add student");
+      }
+    } catch (err) {
+      alert("Network error while adding student");
+    }
+  };
+
   const CSV_CONFIG = {
     STUDENTS: {
       endpoint: "/api/erp/students/import-csv",
@@ -2240,14 +2295,77 @@ export default function App() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => { setCsvImportType("STUDENTS"); document.getElementById("bulk-importer")?.scrollIntoView({ behavior: "smooth" }); showToast("Ready to import or add students!"); }}
+                      onClick={() => { setShowAddStudent(!showAddStudent); setShowAddClass(false); }}
                       className="self-end bg-white hover:bg-slate-100 text-blue-950 font-bold text-xs px-4 py-3 rounded-xl border-2 border-amber-400 transition-colors"
                     >
-                      + Add student
+                      {showAddStudent ? "Close" : "+ Add student"}
                     </button>
                   </>
                 )}
               </div>
+
+              {showAddStudent && (
+                <form
+                  onSubmit={handleAddNewStudent}
+                  className="animate-fade-up w-full pt-3 border-t border-white/15 grid sm:grid-cols-4 gap-3 text-xs text-slate-900"
+                >
+                  <input
+                    required
+                    value={newStudentForm.student_name}
+                    onChange={(e) => setNewStudentForm({ ...newStudentForm, student_name: e.target.value })}
+                    placeholder="student_name *"
+                    className="bg-white rounded-lg px-3 py-2 font-medium"
+                  />
+                  <input
+                    required
+                    value={newStudentForm.parent_phone}
+                    onChange={(e) => setNewStudentForm({ ...newStudentForm, parent_phone: e.target.value })}
+                    placeholder="parent_phone *"
+                    className="bg-white rounded-lg px-3 py-2 font-medium"
+                  />
+                  <input
+                    required
+                    value={newStudentForm.grade}
+                    onChange={(e) => setNewStudentForm({ ...newStudentForm, grade: e.target.value })}
+                    placeholder="grade (e.g. 10, 11, Nursery) *"
+                    className="bg-white rounded-lg px-3 py-2 font-medium"
+                  />
+                  <input
+                    required
+                    value={newStudentForm.stream_name}
+                    onChange={(e) => setNewStudentForm({ ...newStudentForm, stream_name: e.target.value })}
+                    placeholder="stream_name (e.g. SSC, MPC) *"
+                    className="bg-white rounded-lg px-3 py-2 font-medium"
+                  />
+                  <input
+                    required
+                    value={newStudentForm.section}
+                    onChange={(e) => setNewStudentForm({ ...newStudentForm, section: e.target.value })}
+                    placeholder="section (e.g. A) *"
+                    className="bg-white rounded-lg px-3 py-2 font-medium"
+                  />
+                  <input
+                    required
+                    type="number"
+                    value={newStudentForm.term1_fee}
+                    onChange={(e) => setNewStudentForm({ ...newStudentForm, term1_fee: e.target.value })}
+                    placeholder="term1_fee *"
+                    className="bg-white rounded-lg px-3 py-2 font-medium"
+                  />
+                  <input
+                    value={newStudentForm.address}
+                    onChange={(e) => setNewStudentForm({ ...newStudentForm, address: e.target.value })}
+                    placeholder="address"
+                    className="bg-white rounded-lg px-3 py-2 font-medium sm:col-span-2"
+                  />
+                  <button
+                    type="submit"
+                    className="sm:col-span-4 bg-amber-400 hover:bg-amber-500 text-blue-950 font-bold py-2.5 rounded-lg transition-colors"
+                  >
+                    Save & Add Student
+                  </button>
+                </form>
+              )}
 
               {showAddClass && (
                 <form
