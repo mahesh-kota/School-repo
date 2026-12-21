@@ -468,7 +468,7 @@ export default function App() {
     if (res.ok) {
       setEnrollingId(null);
       setEnrolledReceipt(data);
-      showToast(`Enrolled ${data.student_name} (${data.admission_no})!`);
+      showToast(`Enrolled ${data.student_name} (${data.admission_no})!,address`);
       refreshDashboard();
     } else {
       alert(data.detail || "Enrollment failed");
@@ -533,7 +533,7 @@ export default function App() {
       endpoint: "/api/erp/parents/import-csv",
       filename: "srisai_parents_link_template.csv",
       sample: [
-        "student_admission_no,parent_name,parent_login_id,parent_phone,password",
+        "student_admission_no,parent_name,parent_login_id,parent_phone,password,address",
         "2026MPC101,Venkatesh Sharma,parent101,9849011122,School@123",
         "2026BIPC102,Srinivas Reddy,parent102,9849022233,School@123",
       ].join("\n"),
@@ -542,7 +542,7 @@ export default function App() {
       endpoint: "/api/erp/marks/import-csv",
       filename: "srisai_exam_marks_template.csv",
       sample: [
-        "admission_no,exam_name,subject,theory_marks,practical_marks,max_marks",
+        "admission_no,exam_name,subject,theory_marks,practical_marks,max_marks,address",
         "2026MPC101,Pre-Board / IPE Term 1,Mathematics,72,24,100",
         "2026MPC101,Pre-Board / IPE Term 1,Physics,65,28,100",
       ].join("\n"),
@@ -3351,7 +3351,7 @@ export default function App() {
                       {enrolledReceipt.student_name}
                     </h4>
                     <p className="text-xs text-slate-700 mt-1 font-mono">
-                      Student ID: <b>{enrolledReceipt.admission_no}</b> • Parent ID:{" "}
+                      Student ID: <b>{enrolledReceipt.admission_no}</b> • Parent ID:{,address" "}
                       <b>{enrolledReceipt.parent_login}</b> • Password:{" "}
                       <b>{enrolledReceipt.default_password}</b>
                     </p>
