@@ -93,7 +93,8 @@ img, video, canvas, svg {
 /* HERO_STATS_3COL_FIX */
 .hero-stats,
 .hero-metrics,
-.hero-card-stats {
+.hero-card-stats,
+  .hero-highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
@@ -102,7 +103,8 @@ img, video, canvas, svg {
 @media (max-width: 640px) {
   .hero-stats,
   .hero-metrics,
-  .hero-card-stats {
+  .hero-card-stats,
+  .hero-highlights {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
@@ -111,7 +113,8 @@ img, video, canvas, svg {
 @media (max-width: 360px) {
   .hero-stats,
   .hero-metrics,
-  .hero-card-stats {
+  .hero-card-stats,
+  .hero-highlights {
     grid-template-columns: 1fr;
   }
 }
