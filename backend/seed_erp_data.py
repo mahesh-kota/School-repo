@@ -1,8 +1,9 @@
-﻿import psycopg2
+from dotenv import load_dotenv
+import os
+import psycopg2
 
-conn = psycopg2.connect(
-    dbname="school_erp", user="postgres", password="@Mahesh739", host="localhost"
-)
+load_dotenv()
+conn = psycopg2.connect(os.getenv("DATABASE_URL"))
 cur = conn.cursor()
 
 # 1. Create Admission Inquiries table for public website leads
