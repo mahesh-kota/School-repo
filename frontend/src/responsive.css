@@ -202,3 +202,54 @@ img, video, canvas, svg {
     gap: 8px !important;
   }
 }
+/* MOBILE_VIEW_POLISH_FIX */
+@media (max-width: 768px) {
+  html, body, #root {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Keep header compact and prevent vertical link stack */
+  header, .navbar, .site-header, .top-nav {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 10px 12px !important;
+  }
+
+  header nav, .nav-links, header ul {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px 12px !important;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  header a[href*="login"], .btn-erp-login, .erp-login {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 8px 12px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Make Fee Guide table horizontally scrollable inside its card */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Reserve bottom clearance so floating WhatsApp button doesn't cover cards */
+  main, section, footer {
+    padding-bottom: 16px;
+  }
+
+  body {
+    padding-bottom: 84px;
+  }
+
+  [class*="whatsapp"], a[href*="wa.me"], a[href*="whatsapp"] {
+    transform: scale(0.92);
+    transform-origin: bottom right;
+  }
+}
