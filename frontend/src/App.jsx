@@ -1213,7 +1213,7 @@ export default function App() {
               </div>
 
               <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-                <table className="w-full text-sm text-left">
+                <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                   <thead className="bg-blue-950 text-white text-xs uppercase">
                     <tr>
                       <th className="px-4 py-3">Class / Stage</th>
@@ -1232,7 +1232,7 @@ export default function App() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
             </div>
 
@@ -1926,7 +1926,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <table className="w-full text-xs text-left border border-slate-200 rounded-xl overflow-hidden">
+                <div className="erp-table-wrap"><table className="w-full text-xs text-left border border-slate-200 rounded-xl overflow-hidden">
                   <thead className="bg-blue-950 text-white uppercase">
                     <tr>
                       <th className="px-4 py-2.5">Exam</th>
@@ -1957,7 +1957,7 @@ export default function App() {
                       );
                     })}
                   </tbody>
-                </table>
+                </table></div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 bg-blue-50/70 border border-blue-200 rounded-2xl p-4 text-xs">
                   <div>
@@ -2413,7 +2413,7 @@ export default function App() {
                         Print / Download Report Card
                       </button>
                     </div>
-                    <table className="w-full text-sm text-left">
+                    <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                       <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                         <tr>
                           <th className="px-6 py-3">Exam</th>
@@ -2436,7 +2436,7 @@ export default function App() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 )}
 
@@ -2445,7 +2445,7 @@ export default function App() {
                     <div className="px-6 py-4 border-b border-slate-200 font-bold text-blue-950">
                       Fee Payments & Downloadable Receipts
                     </div>
-                    <table className="w-full text-sm text-left">
+                    <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                       <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                         <tr>
                           <th className="px-6 py-3">Installment</th>
@@ -2480,7 +2480,7 @@ export default function App() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 )}
 
@@ -2489,7 +2489,7 @@ export default function App() {
                     <div className="px-6 py-4 border-b border-slate-200 font-bold text-blue-950">
                       Weekly Class Timetable
                     </div>
-                    <table className="w-full text-sm text-left">
+                    <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                       <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                         <tr>
                           <th className="px-6 py-3">Day</th>
@@ -2508,7 +2508,7 @@ export default function App() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 )}
               </>
@@ -2596,7 +2596,7 @@ export default function App() {
 
               <form onSubmit={handleBulkMarksSave}>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm text-left">
+                  <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                     <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                       <tr>
                         <th className="px-6 py-3">Admission No</th>
@@ -2678,7 +2678,7 @@ export default function App() {
                         })
                       )}
                     </tbody>
-                  </table>
+                  </table></div>
                 </div>
 
                 <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
@@ -2789,7 +2789,7 @@ export default function App() {
               ) : (
                 <form onSubmit={handleBulkAttendanceSubmit}>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-sm text-left">
+                    <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                       <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                         <tr>
                           <th className="px-6 py-3">#</th>
@@ -2846,7 +2846,7 @@ export default function App() {
                           );
                         })}
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
 
                   <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
@@ -2999,7 +2999,7 @@ export default function App() {
                   )}
                 </div>
                 <div className="overflow-x-auto max-h-80 overflow-y-auto">
-                  <table className="w-full text-sm text-left">
+                  <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                     <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200 sticky top-0">
                       <tr>
                         <th className="px-6 py-3">Admission No</th>
@@ -3099,7 +3099,7 @@ export default function App() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 </div>
               </div>
 
@@ -3169,7 +3169,7 @@ export default function App() {
 
                 {dashboardData.timetable?.length > 0 && (
                   <div className="overflow-x-auto max-h-64 overflow-y-auto">
-                    <table className="w-full text-xs text-left">
+                    <div className="erp-table-wrap"><table className="w-full text-xs text-left">
                       <thead className="bg-slate-50 text-slate-600 uppercase border-b border-slate-200">
                         <tr>
                           <th className="px-6 py-2.5">Class</th>
@@ -3208,7 +3208,7 @@ export default function App() {
                             </tr>
                           ))}
                       </tbody>
-                    </table>
+                    </table></div>
                   </div>
                 )}
               </div>
@@ -3272,7 +3272,7 @@ export default function App() {
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm text-left">
+                  <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                     <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                       <tr>
                         <th className="px-6 py-3">Student</th>
@@ -3336,7 +3336,7 @@ export default function App() {
                           </tr>
                         ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 </div>
               </div>
 
@@ -3377,7 +3377,7 @@ export default function App() {
                   </span>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm text-left">
+                  <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                     <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                       <tr>
                         <th className="px-6 py-3">Student Name</th>
@@ -3468,7 +3468,7 @@ export default function App() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 </div>
               </div>
 
@@ -3538,7 +3538,7 @@ export default function App() {
               </div>
 
               <div className="overflow-x-auto max-h-80 overflow-y-auto">
-                <table className="w-full text-sm text-left">
+                <div className="erp-table-wrap"><table className="w-full text-sm text-left">
                   <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200 sticky top-0">
                     <tr>
                       <th className="px-6 py-3">Role</th>
@@ -3600,7 +3600,7 @@ export default function App() {
                         </tr>
                       ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
             </div>
           )}
