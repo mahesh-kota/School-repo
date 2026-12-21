@@ -17,3 +17,4 @@ dist/
 .env.local
 backend/openapi.json
 backend/schema.sql
+frontend/.audit-shots/**/.audit-shots/
