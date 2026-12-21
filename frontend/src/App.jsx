@@ -468,7 +468,7 @@ export default function App() {
     if (res.ok) {
       setEnrollingId(null);
       setEnrolledReceipt(data);
-      showToast(`Enrolled ${data.student_name} (${data.admission_no})!,address`);
+      showToast(`Enrolled ${data.student_name} (${data.admission_no})!`);
       refreshDashboard();
     } else {
       alert(data.detail || "Enrollment failed");
@@ -512,7 +512,7 @@ export default function App() {
       endpoint: "/api/erp/students/import-csv",
       filename: "srisai_students_template.csv",
       sample: [
-        "student_name,parent_phone,grade,stream_name,section,term1_fee",
+        "student_name,parent_phone,grade,stream_name,section,term1_fee,address",
         "Rohan Sharma,9849011122,11,MPC,A,32000",
         "Ananya Reddy,9849022233,11,BiPC,A,32000",
         "Sai Charan,9849033344,10,SSC,A,22000",
@@ -533,7 +533,7 @@ export default function App() {
       endpoint: "/api/erp/parents/import-csv",
       filename: "srisai_parents_link_template.csv",
       sample: [
-        "student_admission_no,parent_name,parent_login_id,parent_phone,password,address",
+        "student_admission_no,parent_name,parent_login_id,parent_phone,password",
         "2026MPC101,Venkatesh Sharma,parent101,9849011122,School@123",
         "2026BIPC102,Srinivas Reddy,parent102,9849022233,School@123",
       ].join("\n"),
@@ -542,7 +542,7 @@ export default function App() {
       endpoint: "/api/erp/marks/import-csv",
       filename: "srisai_exam_marks_template.csv",
       sample: [
-        "admission_no,exam_name,subject,theory_marks,practical_marks,max_marks,address",
+        "admission_no,exam_name,subject,theory_marks,practical_marks,max_marks",
         "2026MPC101,Pre-Board / IPE Term 1,Mathematics,72,24,100",
         "2026MPC101,Pre-Board / IPE Term 1,Physics,65,28,100",
       ].join("\n"),
@@ -3494,6 +3494,7 @@ export default function App() {
                   >
                     <option value="ALL">All Roles</option>
                     <option value="STUDENT">Students Only</option>
+                    <option value="STUDENT">Student</option>
                     <option value="PARENT">Parents Only</option>
                     <option value="TEACHER">Faculty Only</option>
                   </select>
