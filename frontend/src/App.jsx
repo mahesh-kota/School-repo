@@ -3351,7 +3351,7 @@ export default function App() {
                       {enrolledReceipt.student_name}
                     </h4>
                     <p className="text-xs text-slate-700 mt-1 font-mono">
-                      Student ID: <b>{enrolledReceipt.admission_no}</b> • Parent ID:{,address" "}
+                      Student ID: <b>{enrolledReceipt.admission_no}</b> • Parent ID:<b>{enrolledReceipt.parent_login_id}</b>
                       <b>{enrolledReceipt.parent_login}</b> • Password:{" "}
                       <b>{enrolledReceipt.default_password}</b>
                     </p>
