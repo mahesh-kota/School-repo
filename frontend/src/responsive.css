@@ -1,4 +1,4 @@
-﻿/* Reusable responsive layout helpers for Sai Excellent School ERP */
+﻿/* Reusable responsive helpers for Sai Excellent School ERP (App.jsx) */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -22,7 +22,7 @@ img, video, canvas, svg {
   gap: 1rem;
 }
 
-/* Wrapping flex row (headers, toolbars, form actions) */
+/* Wrapping flex row for headers, toolbars, and form actions */
 .erp-row {
   display: flex;
   flex-wrap: wrap;
@@ -35,7 +35,7 @@ img, video, canvas, svg {
   min-width: 0;
 }
 
-/* Split dashboard / form + content layout */
+/* Split layout (e.g., sidebar/form + main content) */
 .erp-split {
   display: grid;
   grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
@@ -43,7 +43,7 @@ img, video, canvas, svg {
   align-items: start;
 }
 
-/* Horizontal scrollable pill strip for mobile tabs/nav */
+/* Scrollable pill strip for role tabs and top nav on phones */
 .erp-nav-strip {
   display: flex;
   flex-wrap: nowrap;
