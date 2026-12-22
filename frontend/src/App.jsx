@@ -1023,7 +1023,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="flex items-center gap-2 sm:gap-3 lg:gap-4 text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap shrink-0 overflow-x-auto">
+          <nav className="flex flex-wrap items-center gap-2 sm:gap-3 lg:gap-4 text-xs sm:text-sm font-semibold text-slate-700">
   <button
     type="button"
     onClick={() => {
@@ -3837,7 +3837,7 @@ export default function App() {
         aria-label="Chat with Sai Excellent School on WhatsApp"
         className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
       >
-        <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:scale-110">
+        <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:scale-110">
           <span className="animate-ping absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-lime-300 opacity-75" />
           <span className="relative -top-0.5 -right-0.5 hidden" />
           <svg
