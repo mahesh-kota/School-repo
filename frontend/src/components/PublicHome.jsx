@@ -413,7 +413,16 @@ export default function PublicHome({
               </button>
             </div>
 
-            <button
+            <div className="flex items-center gap-2 lg:hidden shrink-0">
+              <button
+                id="erp-login-mobile-header-btn"
+                type="button"
+                onClick={onLoginClick}
+                className="inline-flex items-center rounded-lg bg-[#0f172a] hover:bg-[#1e3a8a] text-white text-xs font-bold px-3 py-1.5 shadow-sm transition-colors whitespace-nowrap"
+              >
+                ERP Login
+              </button>
+              <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               className="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-[#0f172a] hover:bg-slate-100"
@@ -421,6 +430,7 @@ export default function PublicHome({
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
+            </div>
           </div>
         </div>
 
