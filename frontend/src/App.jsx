@@ -998,7 +998,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-3 lg:gap-5 text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap">
+          <nav className="flex items-center gap-2 sm:gap-3 lg:gap-4 text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap shrink-0 overflow-x-auto">
   <button
     type="button"
     onClick={() => {
@@ -1006,7 +1006,7 @@ export default function App() {
       window.history.replaceState(null, "", "#home");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }}
-    className="hover:text-blue-900 cursor-pointer"
+    className="hover:text-blue-900 cursor-pointer shrink-0"
   >
     Home
   </button>
@@ -1027,7 +1027,7 @@ export default function App() {
           document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       }}
-      className="hover:text-blue-900"
+      className="hover:text-blue-900 shrink-0"
     >
       {label}
     </a>
@@ -1059,7 +1059,7 @@ export default function App() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/45 to-slate-950/45" />
 
-            <div className="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-12 gap-8 items-end">
+            <div className="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-12 gap-8 items-end mb-10 lg:pr-6">
               <div className="lg:col-span-7 space-y-5">
                 <span className="inline-block bg-amber-400 text-blue-950 text-xs font-extrabold px-3.5 py-1 rounded-full">
                   Admissions Open 2026–27 • Nursery to Class 12 (+2)
