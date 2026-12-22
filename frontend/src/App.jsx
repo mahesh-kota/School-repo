@@ -1017,7 +1017,7 @@ export default function App() {
               <h1 className="font-extrabold text-sm sm:text-base text-blue-950 leading-tight whitespace-nowrap">
                 Sai Excellent School
               </h1>
-              <p className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
+              <p className="hidden xl:block text-[11px] text-slate-500 font-medium whitespace-nowrap">
                 Learn • Practice • Excel • Julurupadu
               </p>
             </div>
