@@ -207,13 +207,24 @@ const GALLERY_ITEMS = [
 ];
 
 function SchoolEmblem({ className = 'w-11 h-11' }) {
+  const [imgErr, setImgErr] = useState(false);
+  if (imgErr) {
+    return (
+      <div
+        className={`${className} rounded-full bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a] border-2 border-[#d4af37] flex items-center justify-center shadow-sm shrink-0`}
+        aria-hidden="true"
+      >
+        <GraduationCap className="w-5 h-5 text-[#eab308]" />
+      </div>
+    );
+  }
   return (
-    <div
-      className={`${className} rounded-full bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a] border-2 border-[#d4af37] flex items-center justify-center shadow-sm shrink-0`}
-      aria-hidden="true"
-    >
-      <GraduationCap className="w-5 h-5 text-[#eab308]" />
-    </div>
+    <img
+      src="/school-logo.png"
+      alt="Sai Excellent School Logo"
+      onError={() => setImgErr(true)}
+      className={`${className} object-contain shrink-0`}
+    />
   );
 }
 
