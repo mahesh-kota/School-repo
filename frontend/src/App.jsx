@@ -134,7 +134,12 @@ export default function App() {
   const [activeWing, setActiveWing] = useState("PRE_PRIMARY");
   const [publicNotices, setPublicNotices] = useState([]);
 
-  const [loginId, setLoginId] = useState("");
+  const [rememberMe, setRememberMe] = useState(() => {
+    try { return Boolean(localStorage.getItem("erp_remember_id")); } catch { return false; }
+  });
+  const [loginId, setLoginId] = useState(() => {
+    try { return localStorage.getItem("erp_remember_id") || ""; } catch { return ""; }
+  });
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showDemoIds, setShowDemoIds] = useState(false);
@@ -346,6 +351,11 @@ export default function App() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Login failed");
+      if (rememberMe) {
+        localStorage.setItem("erp_remember_id", loginId);
+      } else {
+        localStorage.removeItem("erp_remember_id");
+      }
       localStorage.setItem("erp_token", data.access_token);
       localStorage.setItem("erp_user", JSON.stringify(data.user));
       setUserSession(data.user);
@@ -1004,7 +1014,7 @@ export default function App() {
               className="w-11 h-11 object-contain shrink-0"
             />
             <div>
-              <h1 className="font-extrabold text-base sm:text-lg text-blue-950 leading-tight whitespace-nowrap">
+              <h1 className="font-extrabold text-sm sm:text-base text-blue-950 leading-tight whitespace-nowrap">
                 Sai Excellent School
               </h1>
               <p className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
@@ -1544,8 +1554,8 @@ export default function App() {
 
       {/* CLEAN SINGLE-FORM ERP LOGIN */}
       {view === "LOGIN" && (
-        <main key="LOGIN" className="animate-fade-up max-w-md mx-auto my-14 px-4">
-          <div className="bg-white rounded-3xl shadow-lg border border-slate-200 p-8">
+        <main key="LOGIN" className="animate-fade-up max-w-md mx-auto my-8 sm:my-12 px-4">
+          <div className="bg-white rounded-2xl shadow-md border border-slate-200/90 p-6 sm:p-8">
             <div className="text-center mb-6">
               <img
                 src="/school-logo.png"
@@ -3825,7 +3835,7 @@ export default function App() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Sai Excellent School on WhatsApp"
-        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-emerald-700"
+        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
       >
         <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:scale-110">
           <span className="animate-ping absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-lime-300 opacity-75" />
