@@ -378,3 +378,9 @@ img, video, canvas, svg {
     padding-right: 8px !important;
   }
 }
+/* Hide desktop primary nav below lg breakpoint so only ERP Login + hamburger show */
+@media (max-width: 1023px) {
+  header nav[aria-label="Primary Navigation"] {
+    display: none !important;
+  }
+}
