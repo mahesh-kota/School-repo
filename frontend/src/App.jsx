@@ -43,7 +43,7 @@ const WINGS_DATA = [
     defaultApplyGrade: "Class 10 (SSC)",
     headline: "Focused Class 10 Board Preparation & Mentorship",
     summary:
-      "Structured SSC & SSC board exam coaching with weekly practice tests, science labs, and personal doubt clearing.",
+      "Structured SSC board exam coaching with weekly practice tests, science labs, and personal doubt clearing.",
     highlights: [
       "Weekly Board-Pattern Practice Tests",
       "Physics, Chemistry & Biology Practical Labs",
@@ -998,7 +998,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-4 text-sm font-semibold text-slate-700">
+          <nav className="flex flex-wrap items-center gap-3 lg:gap-5 text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap">
   <button
     type="button"
     onClick={() => {
@@ -1051,7 +1051,7 @@ export default function App() {
       {view === "HOME" && (
         <main key="HOME" className="animate-fade-up">
           {/* Hero Section with School Photo in the Background */}
-          <section className="relative bg-slate-950 text-white py-16 md:py-24 px-4 overflow-hidden border-b border-slate-200 pb-12" id="home">
+          <section className="relative bg-slate-950 text-white min-h-[480px] md:min-h-[540px] py-16 md:py-24 px-4 flex items-center overflow-hidden border-b border-slate-200" id="home">
             <img
               src="/campus-hero.jpg"
               alt="Sai Excellent School School Building"
@@ -1108,7 +1108,7 @@ export default function App() {
           </section>
 
           {/* Academic Wings (Simple 4-Tab View) */}
-          <section id="wings" className="max-w-6xl mx-auto py-16 px-4 scroll-mt-28">
+          <section id="wings" className="max-w-6xl mx-auto py-10 px-4 scroll-mt-28">
             <div className="mb-8">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
                 ACADEMICS
@@ -1168,7 +1168,7 @@ export default function App() {
           </section>
 
           {/* Campus Facilities & Live School Notice Board */}
-          <section id="campus" className="bg-white border-y border-slate-200 py-16 px-4 scroll-mt-28">
+          <section id="campus" className="bg-white border-y border-slate-200 py-10 px-4 scroll-mt-28">
             <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7 space-y-5">
                 <div>
@@ -1251,7 +1251,7 @@ export default function App() {
           </section>
 
           {/* Simple Indicative Fee Guide & Bus Routes */}
-          <section id="fees-guide" className="max-w-6xl mx-auto py-16 px-4 grid lg:grid-cols-12 gap-8 items-start scroll-mt-24 scroll-mt-28">
+          <section id="fees-guide" className="max-w-6xl mx-auto py-10 px-4 grid lg:grid-cols-12 gap-8 items-start scroll-mt-28">
             <div className="lg:col-span-7 space-y-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
@@ -1319,7 +1319,7 @@ export default function App() {
 
           {/* Simple Admission Form & Campus Location */}
           {/* CHAIRMAN MESSAGE / PROFILE */}
-          <section className="max-w-6xl mx-auto px-4 py-12">
+          <section className="max-w-6xl mx-auto px-4 py-8">
             <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-10 flex flex-col md:flex-row items-center gap-8">
               <img
                 src="/chairman.jpg"
@@ -1340,7 +1340,7 @@ export default function App() {
             </div>
           </section>
 
-          <section id="admissions" className="bg-slate-100 py-16 px-4 border-t border-slate-200 scroll-mt-28">
+          <section id="admissions" className="bg-slate-100 py-10 px-4 border-t border-slate-200 scroll-mt-28">
             <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-800">
@@ -2679,7 +2679,7 @@ export default function App() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
                   <div>
-                      <div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between h-full"><div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between h-full"><label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      <div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between h-full"><label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                         SELECT CLASS
                       </label>
                       <select
@@ -2700,7 +2700,7 @@ export default function App() {
                             </option>
                           );
                         })}
-                      </select></div></div>
+                      </select></div>
                     </div>
                     <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
                     <label className="block text-[10px] font-bold text-slate-500 uppercase">
@@ -3063,7 +3063,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-blue-800">
-                      </span><span id="bulk-importer"></span><span>UNIVERSAL EXCEL / CSV BULK IMPORTER
+                      UNIVERSAL EXCEL / CSV BULK IMPORTER
                     </span>
                     <h3 className="font-extrabold text-slate-900 text-lg">
                       Import Students, Faculty, Parents, or Exam Marks in Seconds
