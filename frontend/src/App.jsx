@@ -1557,32 +1557,27 @@ export default function App() {
 
       {/* CLEAN SINGLE-FORM ERP LOGIN */}
       {view === "LOGIN" && (
-        <main key="LOGIN" className="animate-fade-up max-w-md mx-auto my-8 sm:my-12 px-4">
-          <div className="bg-white rounded-2xl shadow-md border border-slate-200/90 p-6 sm:p-8">
-            <div className="text-center mb-6">
-              <img
-                src="/school-logo.png"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
-                alt="Sai Excellent School Julurupadu Logo"
-                className="w-20 h-20 mx-auto object-contain mb-3"
-              />
-              <h2 className="text-xl font-extrabold text-slate-900">Sai Excellent School</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Campus ERP Sign In • Role Auto-Detected
-              </p>
-            </div>
-
-            {error && (
-              <div className="bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold px-4 py-3 rounded-xl mb-4">
-                {error === "Failed to fetch"
-                  ? "Cannot reach backend API on http://127.0.0.1:8000. Start uvicorn in backend terminal."
-                  : error}
+        <main key="LOGIN" className="animate-fade-up max-w-5xl mx-auto my-6 sm:my-12 px-4">
+          <div className="bg-white rounded-2xl shadow-lg border border-slate-200/90 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+            <div className="p-6 sm:p-10 flex flex-col justify-center">
+              <div className="flex items-center justify-between gap-3 mb-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    Welcome Back!
+                  </h2>
+                  <p className="text-sm text-slate-500 mt-1">
+                    Please login to your account
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setView("HOME")}
+                  className="text-xs font-bold text-slate-500 hover:text-blue-900 border border-slate-200 rounded-lg px-2.5 py-1.5 transition-colors whitespace-nowrap"
+                >
+                  ? Home
+                </button>
               </div>
-            )}
-
-            <form onSubmit={handleLogin} className="space-y-4">
+              <form onSubmit={handleLogin} className="space-y-4">
               <div>
                 <label htmlFor="erp-login-id" className="block text-xs font-bold text-slate-700 mb-1">
                   Login ID / Admission Number
@@ -1795,8 +1790,56 @@ export default function App() {
                   </button>
                 </form>
               </div>
+            
             </div>
-          )}
+
+            <div className="hidden md:flex flex-col items-center justify-between bg-slate-50 border-l border-slate-100 p-8 sm:p-10 text-center">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/school-logo.png"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                  alt="Sai Excellent School Julurupadu Logo"
+                  className="w-16 h-16 object-contain shrink-0"
+                />
+                <div className="text-left leading-tight">
+                  <div className="text-xl font-extrabold text-blue-950 tracking-tight">
+                    Sai Excellent School
+                  </div>
+                  <div className="text-xs font-semibold text-slate-500 mt-0.5">
+                    Julurupadu ? Learn ? Practice ? Excel
+                  </div>
+                </div>
+              </div>
+
+              <svg
+                viewBox="0 0 280 180"
+                className="w-64 h-44 my-4 drop-shadow-sm"
+                aria-hidden="true"
+              >
+                <rect x="42" y="122" width="196" height="32" rx="6" fill="#eab308" />
+                <rect x="52" y="128" width="176" height="20" rx="3" fill="#fef9c3" />
+                <rect x="28" y="88" width="210" height="36" rx="6" fill="#1e3a8a" />
+                <rect x="40" y="95" width="186" height="22" rx="3" fill="#dbeafe" />
+                <polygon points="140,22 232,58 140,94 48,58" fill="#0f172a" />
+                <path d="M84,72 v22 c0,14 112,14 112,0 v-22" fill="#1e293b" />
+                <line x1="210" y1="64" x2="210" y2="108" stroke="#eab308" strokeWidth="4" strokeLinecap="round" />
+                <circle cx="210" cy="112" r="6" fill="#eab308" />
+                <rect x="112" y="64" width="110" height="20" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" transform="rotate(-10 167 74)" />
+                <rect x="160" y="60" width="12" height="28" rx="2" fill="#dc2626" transform="rotate(-10 166 74)" />
+              </svg>
+
+              <div>
+                <blockquote className="text-sm font-bold italic text-slate-800 leading-relaxed max-w-xs mx-auto">
+                  ?Education is the most powerful weapon which you can use to change the world.?
+                </blockquote>
+                <p className="text-xs font-semibold text-slate-500 mt-2">
+                  ? Nelson Mandela
+                </p>
+              </div>
+            </div>
+          </div>
         </main>
       )}
 
