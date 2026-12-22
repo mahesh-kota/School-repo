@@ -828,6 +828,26 @@ export default function PublicHome({
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>
+
+              <div className="mt-5 bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-sm">
+                <div className="rounded-xl overflow-hidden border border-slate-200">
+                  <iframe
+                    title="Sai Excellent School Julurupadu Location Map"
+                    src="https://maps.google.com/maps?q=Julurupadu,+Telangana+507166&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    className="w-full h-56 border-0"
+                    loading="lazy"
+                  />
+                </div>
+                <a
+                  href="https://maps.app.goo.gl/bkoDvdyKtiSewJ429"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#0f172a] hover:bg-[#1e3a8a] text-white font-bold py-2.5 rounded-xl text-xs transition-colors"
+                >
+                  <MapPin className="w-4 h-4 text-[#eab308]" />
+                  <span>Open Location in Google Maps ?</span>
+                </a>
+              </div>
             </div>
 
             <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
