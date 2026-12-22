@@ -1023,7 +1023,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 text-xs font-semibold text-slate-700 whitespace-nowrap min-w-0 max-w-full overflow-x-auto">
+          <nav className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5 text-xs font-semibold text-slate-700">
   <button
     type="button"
     onClick={() => {
