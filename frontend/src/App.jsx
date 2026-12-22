@@ -955,7 +955,21 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-amber-300 selection:text-blue-950">
-      {/* Top Info Strip */}
+      {view === "HOME" ? (
+        <PublicHome
+          onLoginClick={() => {
+            setView("LOGIN");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          inquiryForm={inquiryForm}
+          setInquiryForm={setInquiryForm}
+          handleInquirySubmit={handleInquirySubmit}
+          inquirySuccess={inquirySuccess}
+          publicNotices={publicNotices}
+        />
+      ) : (
+        <>
+{/* Top Info Strip */}
       <div className="sticky top-0 z-50">
       <div className="bg-blue-950 text-blue-100 text-xs py-2 px-4">
         <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
@@ -1523,6 +1537,9 @@ export default function App() {
             </div>
           </footer>
         </main>
+      )}
+
+              </>
       )}
 
       {/* CLEAN SINGLE-FORM ERP LOGIN */}
