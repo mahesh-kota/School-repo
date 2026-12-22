@@ -999,7 +999,9 @@ export default function App() {
       </div>
 
       {/* Single-Row School Header */}
-      <header className="bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+      {view !== "LOGIN" && (
+
+        <header className="bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-4">
           <div
             onClick={() => setView("HOME")}
@@ -1069,8 +1071,9 @@ export default function App() {
   </button>
 </nav>
         </div>
-      </header>
-</div>
+        </header>
+
+      )}$tail</div>
 
       {/* SIMPLE, CLEAN PUBLIC SCHOOL WEBSITE */}
       {view === "HOME" && (
