@@ -1023,7 +1023,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-2 sm:gap-3 lg:gap-4 text-xs sm:text-sm font-semibold text-slate-700">
+          <nav className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 text-xs sm:text-sm font-semibold text-slate-700 whitespace-nowrap shrink-0">
   <button
     type="button"
     onClick={() => {
@@ -1581,10 +1581,10 @@ export default function App() {
 
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label htmlFor="erp-login-id" className="block text-xs font-bold text-slate-700 mb-1">
                   Login ID / Admission Number
                 </label>
-                <input
+                <input id="erp-login-id" autoComplete="username"
                   type="text"
                   required
                   value={loginId}
@@ -1627,12 +1627,37 @@ export default function App() {
                 </div>
               </div>
 
+              <div className="flex items-center justify-between text-xs pt-0.5">
+                <label className="inline-flex items-center gap-2 text-slate-600 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="rounded border-slate-300 text-blue-900 focus:ring-blue-900"
+                  />
+                  <span>Remember my Login ID</span>
+                </label>
+                <a
+                  href="tel:+919441700094"
+                  className="font-semibold text-slate-500 hover:text-blue-900 transition-colors"
+                >
+                  Contact Admin
+                </a>
+              </div>
+
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold py-3 rounded-xl text-sm disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 bg-blue-950 hover:bg-blue-900 text-white font-bold py-3 rounded-xl text-sm disabled:opacity-60 transition-colors"
               >
-                {loading ? "Signing In..." : "Sign In →"}
+                {loading ? (
+                  <>
+                    <span className="h-4 w-4 rounded-full border-2 border-white/40 border-t-white animate-spin" aria-hidden="true" />
+                    <span>Signing In...</span>
+                  </>
+                ) : (
+                  <span>Sign In →</span>
+                )}
               </button>
             </form>
 
@@ -3838,7 +3863,7 @@ export default function App() {
         className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
       >
         <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:scale-110">
-          <span className="animate-ping absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-lime-300 opacity-75" />
+          <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-lime-300 opacity-75" />
           <span className="relative -top-0.5 -right-0.5 hidden" />
           <svg
             viewBox="0 0 24 24"
