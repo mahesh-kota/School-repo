@@ -436,7 +436,7 @@ export default function PublicHome({
 
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white border-t border-slate-200 shadow-lg">
-            <nav className="hidden lg:flex px-4 py-4 space-y-1">
+            <nav aria-label="Mobile Navigation" className="flex flex-col px-4 py-4 space-y-1">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.id}
