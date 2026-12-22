@@ -20,7 +20,8 @@ import {
   Lock,
   User,
   ArrowRight,
-  Sparkles,
+  
+  ArrowUp,Sparkles,
   Image as ImageIcon,
   Calendar,
   Building2,
@@ -270,6 +271,8 @@ export default function PublicHome({
   const [galleryCategory, setGalleryCategory] = useState('All');
   const [lightboxItem, setLightboxItem] = useState(null);
   const [heroImgError, setHeroImgError] = useState(false);
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -928,6 +931,68 @@ export default function PublicHome({
             </div>
           </div>
         </section>
+
+        {/* Events, Brochure & FAQ Accordion */}
+        <section id="faq" className="py-12 md:py-16 bg-white border-t border-slate-200 scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#1e3a8a]">
+                Admissions Guide
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#0f172a]">
+                Campus Overview & Brochure
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Save or print a summary of our Nursery to Class 12 (+2) wings, office hours, and contact details for offline review.
+              </p>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0f172a] hover:bg-[#1e3a8a] text-white text-sm font-semibold transition-colors"
+              >
+                <BookOpen className="w-4 h-4 text-[#eab308]" />
+                <span>Print / Save School Summary</span>
+              </button>
+            </div>
+            <div className="lg:col-span-7 space-y-3">
+              <h3 className="text-lg font-bold text-[#0f172a] mb-2">Frequently Asked Questions</h3>
+              {[
+                {
+                  q: "Which classes and streams are offered for 2026?27?",
+                  a: "We offer Pre-Primary (Nursery?UKG), Primary & Middle (Grades 1?8), High School (SSC), and Junior College (+1 & +2) streams including MPC, BiPC, MEC, and CEC."
+                },
+                {
+                  q: "How can parents confirm exact fee details and concessions?",
+                  a: "Indicative figures are discussed with the admissions desk; final individual fee structure and any approved concessions are confirmed by the school office upon review."
+                },
+                {
+                  q: "How do I access the Student, Parent, or Staff ERP portal?",
+                  a: "Use the ERP Login button in the header or footer to sign in with your issued credentials."
+                }
+              ].map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div key={item.q} className="rounded-2xl border border-slate-200 bg-[#f8fafc] overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-bold text-[#0f172a]"
+                    >
+                      <span>{item.q}</span>
+                      {isOpen ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
@@ -1003,6 +1068,16 @@ export default function PublicHome({
             </div>
           </div>
         </div>
+      )}
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
+          className="fixed bottom-20 right-4 z-40 p-3 rounded-full bg-[#0f172a] hover:bg-[#1e3a8a] text-[#eab308] border border-white/20 shadow-lg transition-colors"
+        >
+          <ArrowUp className="w-4 h-4" />
+        </button>
       )}
     </div>
   );
