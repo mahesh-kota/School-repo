@@ -3860,7 +3860,7 @@ export default function App() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Sai Excellent School on WhatsApp"
-        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
+        className="fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)] inline-flex items-center gap-2 rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-md hover:bg-emerald-700 transition-colors truncate"
       >
         <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:scale-110">
           <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-lime-300 opacity-75" />
