@@ -1073,7 +1073,7 @@ export default function App() {
         </div>
         </header>
 
-      )}$tail</div>
+      )}</div>
 
       {/* SIMPLE, CLEAN PUBLIC SCHOOL WEBSITE */}
       {view === "HOME" && (
